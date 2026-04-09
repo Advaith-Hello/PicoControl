@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+
+<html>
+    <head><title>Pico Control</title></head>
+    <body>
+        <h1>Pico Pin Control</h2>
+        Pin: <input id="pin" value="15"><br><br>
+        <button onclick="send('on')">ON</button>
+        <button onclick="send('off')">OFF</button>
+
+        <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+        <script>
+            const client = mqtt.connect("wss://3cbf1297222b4dbeabf2e26f26342663.s1.eu.hivemq.cloud:8884/mqtt", {
+                username: "Advaith_Hello",
+                password: "etFYaQM5WusGz4x"
+            })
+
+            function send(state) {
+                const pin = document.getElementById("pin").value
+                client.publish("pico/pins", pin + ":" + state)
+            }
+        </script>
+    </body>
+</html>
+
